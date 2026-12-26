@@ -1,0 +1,42 @@
+:root { --ink: #16324f; --sun: #ffc93c; --paper: #fffaf0; --ball: #ff5a3c; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 1.125rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.wrap { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+
+body > header { position: absolute; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; padding-block: 1.25rem; }
+.logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { padding-block: .5rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.hero { background: var(--sun); min-height: min(82vh, 46rem); padding-top: 8.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; overflow: hidden; }
+h1 { font-size: clamp(2.75rem, 10vw, 7rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+.hero p { margin-top: 2rem; font-size: 1.3rem; max-width: 32ch; }
+.scene { display: block; width: 100%; height: clamp(110px, 36vw, 260px); overflow: visible; flex: none; }
+
+/* Top platformlar arasında ileri geri zıplar */
+.ball { transform: translate(600px, 146px); animation: hop 3.6s infinite alternate; }
+@keyframes hop {
+  0%   { transform: translate(350px, 196px); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  25%  { transform: translate(475px, 50px);  animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  50%  { transform: translate(600px, 146px); animation-timing-function: cubic-bezier(.2,.6,.4,1); }
+  75%  { transform: translate(725px, 50px);  animation-timing-function: cubic-bezier(.6,0,.8,.4); }
+  100% { transform: translate(850px, 196px); }
+}
+
+h2 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -.02em; margin-bottom: .75rem; }
+#oyunlar { padding-block: 5rem; }
+.games { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.games img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+
+.contact { background: var(--ink); color: var(--paper); padding-block: 5rem; }
+.mail { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.35rem, 5vw, 2.5rem); font-weight: 700; color: var(--sun); }
+footer { background: var(--ink); color: var(--paper); padding-block: 1.5rem; font-size: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ball { animation: none; }
+}
