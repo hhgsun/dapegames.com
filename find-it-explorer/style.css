@@ -144,6 +144,12 @@ a:focus-visible {
   color: var(--ink);
   font: 400 18px var(--title);
   box-shadow: 0 5px 0 #c98a00;
+  text-decoration: none;
+}
+.hero .soon {
+  margin: 18px 0 0;
+  font-weight: 700;
+  text-shadow: 0 2px 6px #0007;
 }
 
 main {
